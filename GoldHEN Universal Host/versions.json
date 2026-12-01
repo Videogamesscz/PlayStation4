@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-01",
-  "note": "Tabla editable. 'status' decide lo que ve el usuario: jailbreakable (hay exploit público), network (necesita un segundo dispositivo, ej. PPPwn), no-exploit (no hay jailbreak público conocido). Añade o corrige versiones aquí, no en app.js.",
+  "note": "Tabla editable. 'status' decide lo que ve el usuario: jailbreakable (hay exploit público), network (necesita un segundo dispositivo, ej. PPPwn), no-exploit (no hay jailbreak público conocido). Añade o corrige versiones aquí, no en app.js. Corrección 2026-12-01: hay jailbreak público hasta 14.02 (Afterglow + GoldHEN 2.4b18.14, vía hosts como WebKitty); la versión anterior de esta tabla lo marcaba mal como 'sin exploit'.",
   "versions": [
     { "fw": "1.76", "exploitName": "WebKit + Kernel exploit (CTurt, histórico)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/1.76/goldhen.bin", "notes": "Primer jailbreak público de PS4. Muy antiguo, casi nadie lo necesita ya." },
     { "fw": "4.05", "exploitName": "Kernel exploit 4.05 (namedobj, varios autores)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/4.05/goldhen.bin", "notes": "" },
@@ -26,14 +26,14 @@
     { "fw": "10.70", "exploitName": "PPPwn (TheFlow)", "method": "network", "status": "jailbreakable", "delivery": "pppwn", "payloadPath": "payloads/10.70/goldhen.bin", "notes": "" },
     { "fw": "10.71", "exploitName": "PPPwn (TheFlow)", "method": "network", "status": "jailbreakable", "delivery": "pppwn", "payloadPath": "payloads/10.71/goldhen.bin", "notes": "" },
     { "fw": "11.00", "exploitName": "PPPwn (TheFlow)", "method": "network", "status": "jailbreakable", "delivery": "pppwn", "payloadPath": "payloads/11.00/goldhen.bin", "notes": "Última versión con jailbreak público confirmado a fecha de esta tabla." },
-    { "fw": "11.02", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "11.50", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "11.52", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "12.00", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "12.02", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "13.00", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "13.50", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "14.00", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." },
-    { "fw": "14.02", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin jailbreak público conocido a fecha de esta tabla." }
+    { "fw": "11.02", "exploitName": "", "method": "none", "status": "no-exploit", "delivery": "", "payloadPath": "", "notes": "Sin confirmar a fecha de esta tabla (2026-12-01): las fuentes citan el rango 11.50–12.02 como soportado pero no mencionan 11.02 de forma explícita. Revisa WebKitty/ConsoleModding antes de descartarlo." },
+    { "fw": "11.50", "exploitName": "WebKit + Kernel exploit (rango 11.50–12.02, host WebKitty)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/11.50/goldhen.bin", "notes": "Confirmar nombre exacto del exploit y versión de GoldHEN en WebKitty/ConsoleModding antes de usar." },
+    { "fw": "11.52", "exploitName": "WebKit + Kernel exploit (rango 11.50–12.02, host WebKitty)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/11.52/goldhen.bin", "notes": "Confirmar nombre exacto del exploit y versión de GoldHEN en WebKitty/ConsoleModding antes de usar." },
+    { "fw": "12.00", "exploitName": "WebKit + Kernel exploit (rango 11.50–12.02, host WebKitty)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/12.00/goldhen.bin", "notes": "Confirmar nombre exacto del exploit y versión de GoldHEN en WebKitty/ConsoleModding antes de usar." },
+    { "fw": "12.02", "exploitName": "WebKit + Kernel exploit (rango 11.50–12.02, host WebKitty)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/12.02/goldhen.bin", "notes": "Confirmar nombre exacto del exploit y versión de GoldHEN en WebKitty/ConsoleModding antes de usar." },
+    { "fw": "13.00", "exploitName": "Slopkit + Relapse (WebKit + Kernel)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/13.00/goldhen.bin", "notes": "Rango 13.00–13.52, público desde septiembre de 2026." },
+    { "fw": "13.50", "exploitName": "Slopkit + Relapse (WebKit + Kernel)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/13.50/goldhen.bin", "notes": "Rango 13.00–13.52, público desde septiembre de 2026." },
+    { "fw": "14.00", "exploitName": "Slopkit + Afterglow — GoldHEN 2.4b18.13 (SiSTRo)", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/14.00/goldhen.bin", "notes": "Publicado el 3-7 de noviembre de 2026." },
+    { "fw": "14.02", "exploitName": "Afterglow (WebKit + Kernel, well0nez / m0zz) — GoldHEN 2.4b18.14", "method": "browser", "status": "jailbreakable", "delivery": "usb", "payloadPath": "payloads/14.02/goldhen.bin", "notes": "Público desde el 13-14 de noviembre de 2026, vía hosts como WebKitty. Última versión oficial de sistema a fecha de esta tabla." }
   ]
 }
