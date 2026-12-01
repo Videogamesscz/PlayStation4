@@ -10,18 +10,27 @@
  * página calcule la ruta del payload correcto; el exploit es el mismo para
  * todo el rango.
  *
+ * Entrega del payload: 100% automática desde el propio navegador (sin USB).
+ * No se pide al usuario copiar nada a una memoria externa: una vez el
+ * exploit de entrada logra ejecución de código, el propio loader.js se
+ * encarga de descargar el binario de GoldHEN y ejecutarlo en memoria.
+ *
  * Contrato para añadir un exploit real:
  *   exploits/<id-del-rango>/loader.js debe exponer en window una función:
- *       window.goldhenExploitRun(onSuccess, onError)
- *   onSuccess() -> se llama cuando el exploit ha dejado la consola en
- *       estado de ejecutar código propio (justo antes de cargar el payload).
- *   onError(mensaje) -> se llama si el exploit falla, para mostrarlo.
- *
- *   payloads/<subversión-exacta>/goldhen.bin es el binario de GoldHEN
- *   para esa subversión concreta (puede haber varias por rango).
+ *       window.goldhenExploitRun(payloadUrl, onSuccess, onError)
+ *   payloadUrl -> ruta relativa (ej. "payloads/11.50/goldhen.bin") al
+ *       binario de GoldHEN para la subversión exacta que escribió el
+ *       usuario. El loader debe hacer fetch(payloadUrl) él mismo y cargar
+ *       el binario en memoria tras el exploit de kernel; no hace falta
+ *       ningún paso manual (ni USB, ni un segundo dispositivo) salvo que
+ *       el método del rango sea "network" (ver panel-network).
+ *   onSuccess() -> se llama cuando GoldHEN ya está activo en la consola
+ *       (exploit + carga del payload completados).
+ *   onError(mensaje) -> se llama si el exploit o la carga del payload
+ *       fallan, para mostrarlo.
  */
 
-const state = { ranges: [], byId: {}, selectedId: null };
+const state = { ranges: [], byId: {}, selectedId: null, payloadPath: null };
 
 async function loadVersions() {
   const res = await fetch('versions.json', { cache: 'no-store' }).catch(() => null);
@@ -75,19 +84,19 @@ function isFwInRange(fw, r) {
   return n >= toNum(r.fwFrom) && n <= toNum(r.fwTo);
 }
 
-function updateDelivery(r, exactFw) {
-  const deliveryPanel = document.getElementById('panel-delivery');
-  deliveryPanel.classList.remove('hidden');
-  document.getElementById('delivery-usb').classList.add('hidden');
-  document.getElementById('delivery-pppwn').classList.add('hidden');
+function payloadPathFor(exactFw) {
+  return `payloads/${exactFw}/goldhen.bin`;
+}
 
-  const payloadPath = `payloads/${exactFw}/goldhen.bin`;
-  if (r.delivery === 'usb') {
-    document.getElementById('delivery-usb').classList.remove('hidden');
-    document.getElementById('delivery-usb-path').textContent = payloadPath;
-  } else if (r.delivery === 'pppwn') {
-    document.getElementById('delivery-pppwn').classList.remove('hidden');
-    document.getElementById('delivery-pppwn-path').textContent = payloadPath;
+function updateDelivery(r, exactFw) {
+  state.payloadPath = payloadPathFor(exactFw);
+  const autoPanel = document.getElementById('panel-auto-delivery');
+  const pathEl = document.getElementById('auto-delivery-path');
+  if (r.delivery === 'auto') {
+    autoPanel.classList.remove('hidden');
+    pathEl.textContent = state.payloadPath;
+  } else {
+    autoPanel.classList.add('hidden');
   }
 }
 
@@ -110,7 +119,7 @@ function showResult(rangeId) {
   document.getElementById('result-exploit').textContent = exploitText;
   document.getElementById('result-notes').textContent = r.recommendation || '';
 
-  const panels = ['panel-no-exploit', 'panel-browser', 'panel-network', 'panel-delivery'];
+  const panels = ['panel-no-exploit', 'panel-browser', 'panel-network', 'panel-auto-delivery'];
   panels.forEach(id => document.getElementById(id).classList.add('hidden'));
   const exactWrap = document.getElementById('exact-fw-wrap');
   exactWrap.classList.add('hidden');
@@ -138,6 +147,7 @@ function showResult(rangeId) {
 function launchBrowserExploit(rangeId) {
   const statusEl = document.getElementById('browser-exploit-status');
   const scriptPath = `exploits/${rangeId}/loader.js`;
+  const payloadPath = state.payloadPath || payloadPathFor(state.byId[rangeId]?.fwFrom);
   statusEl.textContent = `Cargando ${scriptPath}…`;
 
   const script = document.createElement('script');
@@ -147,12 +157,13 @@ function launchBrowserExploit(rangeId) {
   };
   script.onload = () => {
     if (typeof window.goldhenExploitRun !== 'function') {
-      statusEl.textContent = `${scriptPath} no define window.goldhenExploitRun(onSuccess, onError). Revisa el contrato en app.js.`;
+      statusEl.textContent = `${scriptPath} no define window.goldhenExploitRun(payloadUrl, onSuccess, onError). Revisa el contrato en app.js.`;
       return;
     }
-    statusEl.textContent = 'Exploit en marcha…';
+    statusEl.textContent = 'Exploit en marcha… esto puede tardar unos segundos. No cierres el navegador.';
     window.goldhenExploitRun(
-      () => { statusEl.textContent = '✅ Exploit completado. Sigue las instrucciones de entrega del payload de arriba.'; },
+      payloadPath,
+      () => { statusEl.textContent = '✅ GoldHEN activo. El payload se descargó y se ejecutó automáticamente, no hacía falta ningún USB.'; },
       (msg) => { statusEl.textContent = `❌ Exploit fallido: ${msg || 'sin detalle'}`; }
     );
   };
