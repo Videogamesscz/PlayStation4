@@ -90,14 +90,6 @@ function payloadPathFor(exactFw) {
 
 function updateDelivery(r, exactFw) {
   state.payloadPath = payloadPathFor(exactFw);
-  const autoPanel = document.getElementById('panel-auto-delivery');
-  const pathEl = document.getElementById('auto-delivery-path');
-  if (r.delivery === 'auto') {
-    autoPanel.classList.remove('hidden');
-    pathEl.textContent = state.payloadPath;
-  } else {
-    autoPanel.classList.add('hidden');
-  }
 }
 
 function selectRange(rangeId) {
@@ -119,7 +111,7 @@ function showResult(rangeId) {
   document.getElementById('result-exploit').textContent = exploitText;
   document.getElementById('result-notes').textContent = r.recommendation || '';
 
-  const panels = ['panel-no-exploit', 'panel-browser', 'panel-network', 'panel-auto-delivery'];
+  const panels = ['panel-no-exploit', 'panel-browser', 'panel-network'];
   panels.forEach(id => document.getElementById(id).classList.add('hidden'));
   const exactWrap = document.getElementById('exact-fw-wrap');
   exactWrap.classList.add('hidden');
@@ -163,7 +155,7 @@ function launchBrowserExploit(rangeId) {
     statusEl.textContent = 'Exploit en marcha… esto puede tardar unos segundos. No cierres el navegador.';
     window.goldhenExploitRun(
       payloadPath,
-      () => { statusEl.textContent = '✅ GoldHEN activo. El payload se descargó y se ejecutó automáticamente, no hacía falta ningún USB.'; },
+      () => { statusEl.textContent = '✅ GoldHEN activo.'; },
       (msg) => { statusEl.textContent = `❌ Exploit fallido: ${msg || 'sin detalle'}`; }
     );
   };
@@ -189,18 +181,8 @@ function populateTips() {
 }
 
 function registerServiceWorker() {
-  const statusEl = document.getElementById('cache-status');
-  if (!('serviceWorker' in navigator)) {
-    statusEl.textContent = 'Este navegador no soporta caché offline (Service Worker).';
-    return;
-  }
-  navigator.serviceWorker.register('sw.js').then(() => {
-    statusEl.textContent = 'Caché offline activa: esta página funcionará sin internet tras la primera carga.';
-    statusEl.classList.add('ready');
-  }).catch(() => {
-    statusEl.textContent = 'No se pudo activar la caché offline en esta carga.';
-    statusEl.classList.add('offline');
-  });
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 /* ---------- Fondo animado tipo Matrix ---------- */
@@ -250,8 +232,6 @@ async function init() {
   try {
     await loadVersions();
   } catch (e) {
-    document.getElementById('cache-status').textContent = 'Sin conexión y sin caché previa: no se pudo cargar la tabla de versiones.';
-    document.getElementById('cache-status').classList.add('offline');
     return;
   }
   populateGrid();
