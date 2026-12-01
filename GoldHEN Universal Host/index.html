@@ -36,7 +36,6 @@
       <h1>GoldHEN Universal Host</h1>
     </div>
     <p class="subtitle">Selecciona tu versión de sistema PS4 para activar GoldHEN con el exploit adecuado</p>
-    <p id="cache-status" class="cache-status">Comprobando caché offline…</p>
   </header>
 
   <main>
@@ -62,25 +61,18 @@
       </div>
 
       <div id="panel-browser" class="panel hidden">
-        <p>Este exploit se ejecuta desde el navegador de la propia PS4 y la entrega del payload es 100% automática: no necesitas copiar nada a un USB.</p>
         <ol>
           <li>Abre esta misma página con el navegador de tu PS4.</li>
           <li>Pulsa <strong>Lanzar exploit</strong>.</li>
           <li>Espera a que la consola reinicie el proceso del navegador (es normal).</li>
-          <li>El propio exploit descarga y ejecuta GoldHEN automáticamente; la señal de éxito abajo te lo confirma.</li>
         </ol>
         <button id="btn-launch-browser">Lanzar exploit</button>
         <p id="browser-exploit-status" class="status"></p>
       </div>
 
       <div id="panel-network" class="panel hidden">
-        <p>Este exploit necesita un segundo dispositivo en tu misma red (PC, Raspberry Pi, etc.) que envíe los paquetes del exploit a la PS4. No se puede lanzar solo desde esta página. La entrega del payload, una vez dentro, sigue siendo automática.</p>
+        <p>Este exploit necesita un segundo dispositivo en tu misma red (PC, Raspberry Pi, etc.) que envíe los paquetes del exploit a la PS4. No se puede lanzar solo desde esta página.</p>
         <p>Sigue la guía de <code>exploits/&lt;versión&gt;/README.md</code> para el comando exacto.</p>
-      </div>
-
-      <div id="panel-auto-delivery" class="panel hidden">
-        <h3>📦 Entrega automática</h3>
-        <p>No hace falta copiar nada a un USB ni a ningún otro dispositivo: en cuanto el exploit consigue ejecución de código, descarga y ejecuta <code id="auto-delivery-path"></code> por sí solo.</p>
       </div>
     </section>
 
