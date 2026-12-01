@@ -7,24 +7,54 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="matrix-bg"></canvas>
+
   <header>
-    <h1>GoldHEN Universal Host</h1>
+    <div class="title-row">
+      <svg class="zombie-mascot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Zombi original en pixel-art, mascota de VIDEOGAMES SCZ (no es un personaje con derechos de autor) -->
+        <g shape-rendering="crispEdges">
+          <rect x="16" y="8" width="32" height="32" fill="#1a4d26"/>
+          <rect x="16" y="8" width="32" height="4" fill="#0f3318"/>
+          <rect x="12" y="16" width="4" height="16" fill="#1a4d26"/>
+          <rect x="48" y="16" width="4" height="16" fill="#1a4d26"/>
+          <rect x="20" y="20" width="8" height="8" fill="#02140a"/>
+          <rect x="36" y="20" width="8" height="8" fill="#02140a"/>
+          <rect x="22" y="22" width="4" height="4" fill="#00ff6a"/>
+          <rect x="38" y="22" width="4" height="4" fill="#00ff6a"/>
+          <rect x="24" y="32" width="16" height="4" fill="#02140a"/>
+          <rect x="24" y="32" width="4" height="4" fill="#ff4d4d"/>
+          <rect x="32" y="32" width="4" height="4" fill="#ff4d4d"/>
+          <rect x="18" y="12" width="4" height="4" fill="#0f3318"/>
+          <rect x="30" y="10" width="4" height="4" fill="#0f3318"/>
+          <rect x="42" y="13" width="4" height="4" fill="#0f3318"/>
+          <rect x="16" y="40" width="32" height="12" fill="#163d1d"/>
+          <rect x="8" y="40" width="8" height="6" fill="#1a4d26"/>
+          <rect x="48" y="40" width="8" height="6" fill="#1a4d26"/>
+        </g>
+      </svg>
+      <h1>GoldHEN Universal Host</h1>
+    </div>
     <p class="subtitle">Selecciona tu versión de sistema PS4 para activar GoldHEN con el exploit adecuado</p>
     <p id="cache-status" class="cache-status">Comprobando caché offline…</p>
   </header>
 
   <main>
     <section id="picker">
-      <label for="fw-select">Versión de sistema (System Software)</label>
-      <select id="fw-select">
-        <option value="">— Selecciona tu versión —</option>
-      </select>
+      <label>Versión de sistema (System Software)</label>
+      <div id="fw-grid" class="fw-grid"></div>
     </section>
 
     <section id="result" class="hidden">
       <h2 id="result-fw"></h2>
       <p id="result-exploit"></p>
       <p id="result-notes" class="notes"></p>
+
+      <div id="exact-fw-wrap" class="exact-fw-wrap hidden">
+        <label for="exact-fw-input">Tu subversión exacta (para la ruta del payload)</label>
+        <input type="text" id="exact-fw-input" placeholder="ej. 11.50">
+        <p class="exact-fw-hint">Escribe tu versión exacta dentro del rango mostrado arriba; solo decide la ruta del payload, el exploit es el mismo para todo el rango.</p>
+      </div>
 
       <div id="panel-no-exploit" class="panel hidden">
         <p class="warn">⚠️ No hay jailbreak público conocido para esta versión.</p>
@@ -57,6 +87,11 @@
           El propio PPPwn (desde el PC/Raspberry Pi) se encarga de enviar el payload cacheado en <code id="delivery-pppwn-path"></code>. Configúralo según la guía del ejecutor PPPwn que uses.
         </p>
       </div>
+    </section>
+
+    <section id="tips" class="tips hidden">
+      <h3>Antes de liberar la consola</h3>
+      <ul id="tips-list"></ul>
     </section>
   </main>
 
