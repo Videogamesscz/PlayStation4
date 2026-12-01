@@ -51,9 +51,9 @@
       <p id="result-notes" class="notes"></p>
 
       <div id="exact-fw-wrap" class="exact-fw-wrap hidden">
-        <label for="exact-fw-input">Tu subversión exacta (para la ruta del payload)</label>
+        <label for="exact-fw-input">Tu subversión exacta (para que cargue el payload correcto)</label>
         <input type="text" id="exact-fw-input" placeholder="ej. 11.50">
-        <p class="exact-fw-hint">Escribe tu versión exacta dentro del rango mostrado arriba; solo decide la ruta del payload, el exploit es el mismo para todo el rango.</p>
+        <p class="exact-fw-hint">Escribe tu versión exacta dentro del rango mostrado arriba; la página la usa para que el exploit cargue automáticamente el GoldHEN correcto, no tienes que hacer nada más con ella.</p>
       </div>
 
       <div id="panel-no-exploit" class="panel hidden">
@@ -62,30 +62,25 @@
       </div>
 
       <div id="panel-browser" class="panel hidden">
-        <p>Este exploit se ejecuta desde el navegador de la propia PS4.</p>
+        <p>Este exploit se ejecuta desde el navegador de la propia PS4 y la entrega del payload es 100% automática: no necesitas copiar nada a un USB.</p>
         <ol>
           <li>Abre esta misma página con el navegador de tu PS4.</li>
           <li>Pulsa <strong>Lanzar exploit</strong>.</li>
           <li>Espera a que la consola reinicie el proceso del navegador (es normal).</li>
-          <li>Tras la señal de éxito, se enviará el payload de GoldHEN según el método indicado abajo.</li>
+          <li>El propio exploit descarga y ejecuta GoldHEN automáticamente; la señal de éxito abajo te lo confirma.</li>
         </ol>
         <button id="btn-launch-browser">Lanzar exploit</button>
         <p id="browser-exploit-status" class="status"></p>
       </div>
 
       <div id="panel-network" class="panel hidden">
-        <p>Este exploit necesita un segundo dispositivo en tu misma red (PC, Raspberry Pi, etc.) que envíe los paquetes del exploit a la PS4. No se puede lanzar solo desde esta página.</p>
+        <p>Este exploit necesita un segundo dispositivo en tu misma red (PC, Raspberry Pi, etc.) que envíe los paquetes del exploit a la PS4. No se puede lanzar solo desde esta página. La entrega del payload, una vez dentro, sigue siendo automática.</p>
         <p>Sigue la guía de <code>exploits/&lt;versión&gt;/README.md</code> para el comando exacto.</p>
       </div>
 
-      <div id="panel-delivery" class="panel hidden">
-        <h3>Entrega del payload de GoldHEN</h3>
-        <p id="delivery-usb" class="delivery-method hidden">
-          Copia <code id="delivery-usb-path"></code> a la raíz de un USB (FAT32) con el nombre <code>goldhen.bin</code> e insértalo en la PS4 antes de lanzar el exploit.
-        </p>
-        <p id="delivery-pppwn" class="delivery-method hidden">
-          El propio PPPwn (desde el PC/Raspberry Pi) se encarga de enviar el payload cacheado en <code id="delivery-pppwn-path"></code>. Configúralo según la guía del ejecutor PPPwn que uses.
-        </p>
+      <div id="panel-auto-delivery" class="panel hidden">
+        <h3>📦 Entrega automática</h3>
+        <p>No hace falta copiar nada a un USB ni a ningún otro dispositivo: en cuanto el exploit consigue ejecución de código, descarga y ejecuta <code id="auto-delivery-path"></code> por sí solo.</p>
       </div>
     </section>
 
