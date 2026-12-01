@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-01",
-  "note": "Tabla final unificada: 7 botones, uno por cada combinación de exploit de entrada (Userland) + exploit de Kernel realmente distinta. Dentro de cada rango se eligió el exploit que sigue funcionando en todo el tramo (p. ej. 11.02-12.52 usa Netctrl porque Lapse deja de servir en 12.50). No se agrupan rangos que requieren un kernel exploit distinto, aunque sean adyacentes, para no romper funcionalidad. Se excluyen 1.76 y 3.15-4.07 a petición de Daniel (soporte homebrew casi nulo). Añade o corrige aquí, no en app.js.",
+  "note": "Tabla final unificada: 7 botones, uno por cada combinación de exploit de entrada (Userland) + exploit de Kernel realmente distinta. Dentro de cada rango se eligió el exploit que sigue funcionando en todo el tramo (p. ej. 11.02-12.52 usa Netctrl porque Lapse deja de servir en 12.50). No se agrupan rangos que requieren un kernel exploit distinto, aunque sean adyacentes, para no romper funcionalidad. Se excluyen 1.76 y 3.15-4.07 a petición de Daniel (soporte homebrew casi nulo). 'delivery':'auto' (2026-12-01, a petición de Daniel) significa que el payload NO se copia a USB: el propio loader.js, tras completar el exploit, debe descargar payloads/<subversión>/goldhen.bin y ejecutarlo en memoria, ya que corre con el mismo acceso que el kernel exploit. Añade o corrige aquí, no en app.js.",
   "tips": [
     "Nunca actualices por encima de tu versión actual. Si estás en un firmware intermedio (como 8.00 o 10.50), actualiza mediante memoria USB únicamente a una versión objetivo recomendada.",
     "El método WebKit es el más sencillo. Permite ejecutar el exploit directamente desde el navegador de la consola y dejarlo guardado en caché para usarlo sin conexión a internet.",
@@ -13,7 +13,7 @@
       "fwFrom": "4.50", "fwTo": "5.05",
       "entryExploit": "HaveABadTime (WebKit)",
       "kernelExploit": "BPF Double Free",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Estándar de oro de la era antigua (5.05). Máxima estabilidad, aunque muchos juegos piden backports."
     },
     {
@@ -21,7 +21,7 @@
       "fwFrom": "5.50", "fwTo": "6.72",
       "entryExploit": "bad_hoist (WebKit)",
       "kernelExploit": "IPV6 UaF",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Quedarse en 6.72 o subir a 9.00. Las versiones 5.5x son inestables."
     },
     {
@@ -29,7 +29,7 @@
       "fwFrom": "7.00", "fwTo": "11.00",
       "entryExploit": "psFree (WebKit)",
       "kernelExploit": "Lapse / PPPwn",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Estándar de oro actual. Gran estabilidad; se recomienda WebKit sobre PPPwn. Buen objetivo: 9.00 o 11.00."
     },
     {
@@ -37,7 +37,7 @@
       "fwFrom": "11.02", "fwTo": "12.52",
       "entryExploit": "Slopkit (WebKit)",
       "kernelExploit": "Netctrl (Poopsploit)",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Lapse dejó de funcionar a partir de 12.50, pero Netctrl cubre todo el rango. Límite recomendado si vienes de versiones más antiguas."
     },
     {
@@ -45,7 +45,7 @@
       "fwFrom": "13.00", "fwTo": "13.52",
       "entryExploit": "Slopkit (WebKit)",
       "kernelExploit": "Relapse",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Sony bloqueó la app PlayStation Vue a partir de 13.50. Usar WebKit con Relapse."
     },
     {
@@ -53,7 +53,7 @@
       "fwFrom": "14.00", "fwTo": "14.00",
       "entryExploit": "Slopkit (WebKit) · BD-JB (Blu-ray Java)",
       "kernelExploit": "Prolapse / Bonk (vía BD-JB)",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Usar navegador (WebKit) con Prolapse, o disco Blu-ray grabado con Bonk para activación 100% offline."
     },
     {
@@ -61,7 +61,7 @@
       "fwFrom": "14.02", "fwTo": "14.02",
       "entryExploit": "Slopkit (WebKit)",
       "kernelExploit": "Afterglow",
-      "method": "browser", "status": "jailbreakable", "delivery": "usb",
+      "method": "browser", "status": "jailbreakable", "delivery": "auto",
       "recommendation": "Última versión vulnerable conocida. Activación directa mediante el navegador web."
     }
   ]
