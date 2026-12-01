@@ -12,7 +12,7 @@
  * Las siguientes veces funciona igual aunque no haya red.
  */
 
-const CACHE_NAME = 'goldhen-host-v3';
+const CACHE_NAME = 'goldhen-host-v4';
 const PRECACHE = ['./', 'index.html', 'style.css', 'app.js', 'versions.json'];
 
 self.addEventListener('install', (event) => {
